@@ -1,0 +1,9 @@
+{
+  "views": [
+    {"view": "echo", "minModules": 10, "models": ["M401F"], "selectors": {"[data-ir-screen]": 10}}
+  ],
+  "rust": {"manifest": "../Ward-Beck-Plugin-Core/inserts/Cargo.toml"},
+  "api": [
+    {"path": "/api/racks", "keys": ["modules", "racks"]}
+  ]
+}

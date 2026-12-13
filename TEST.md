@@ -1,0 +1,32 @@
+# Test: M401F Feedback Suppressor
+
+## Automated
+
+DSP (in Ward-Beck-Plugin-Core): `cargo test -p wbs-inserts` runs
+
+- a simulated feedback loop (10 ms back to its input through two room resonances, the loop gain rising from −6 dB to
+  +3 dB over unity in 6 s and held 6 s): held under 0 dBFS (it holds at about −47 dBFS) with at most three notches, one
+  on the 2500 Hz resonance; the same loop without the M401F howls past full scale;
+- a sustained 1 kHz sine of music for 10 s: no notch;
+- the static notches: 12 dB down at their frequency, kept in the settings, CLEAR keeps them unless SETUP is lit;
+- the golden file `inserts/tests/golden/M401F.json`.
+
+Face, from the XTM ([XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca), where this repo is a submodule):
+
+```sh
+node tools/module-test.mjs Feedback-Suppressor.WBSps.ca
+```
+
+It runs what [test/module-test.json](test/module-test.json) lists: links, the DSP tests, the XTM opened headless on
+PROCESSING → ECHO (ten M401F with their screens), and `/api/racks` when the Tap answers.
+
+## By hand
+
+Start the Audio Tap (`http://localhost:8467`) and open the XTM, PROCESSING → ECHO, the second rack.
+
+1. On an M401F pick the flow that feeds a loudspeaker on the RECEIVER, and send `<source>.FeedbackFree` to it instead.
+2. With a microphone open in front of the loudspeaker, raise its gain slowly until it starts to ring: HOWL lights, a
+   NOTCHES lamp lights and the screen shows the frequency; the ring stops. Raise it further: a second, a third.
+3. Play music with a long held note: no lamp lights.
+4. Hold SETUP during sound check and ring the room: the STATIC lamps (the last row) light; they stay after a restart.
+5. CLEAR: the dynamic lamps go out; with SETUP lit, the static ones too. IN out: straight through.
