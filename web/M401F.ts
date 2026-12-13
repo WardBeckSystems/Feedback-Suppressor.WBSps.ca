@@ -64,3 +64,7 @@ export const M401F: InsertFace = {
   html: () => ({ hz: dotName(hz(0), 8, 'fbs-hz').replace('<span class="dm-name', '<span data-ir-screen="hz" data-ir-cols="8" class="dm-name') }),
   screens: (m) => ({ hz: hz(m?.last_hz) }),
 };
+
+/** The M401Fs of a rack (ids M401F, M401F.2 …). Why: the ECHO tab's second rack takes them as a list (src/app.ts). */
+export const m401fFaces = (count: number): InsertFace[] =>
+  Array.from({ length: count }, (_, i) => ({ ...M401F, id: i ? `M401F.${i + 1}` : 'M401F' }));
