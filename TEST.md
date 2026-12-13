@@ -2,14 +2,14 @@
 
 ## Automated
 
-DSP (in Ward-Beck-Plugin-Core): `cargo test -p wbs-inserts` runs
+DSP: `cargo test` in [`rust/`](rust/) runs
 
 - a simulated feedback loop (10 ms back to its input through two room resonances, the loop gain rising from −6 dB to
   +3 dB over unity in 6 s and held 6 s): held under 0 dBFS (it holds at about −47 dBFS) with at most three notches, one
   on the 2500 Hz resonance; the same loop without the M401F howls past full scale;
 - a sustained 1 kHz sine of music for 10 s: no notch;
 - the static notches: 12 dB down at their frequency, kept in the settings, CLEAR keeps them unless SETUP is lit;
-- the golden file `inserts/tests/golden/M401F.json`.
+- in Ward-Beck-Plugin-Core (`cargo test -p wbs-inserts`), the insert's golden file `inserts/tests/golden/M401F.json`.
 
 Face, from the XTM ([XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca), where this repo is a submodule):
 

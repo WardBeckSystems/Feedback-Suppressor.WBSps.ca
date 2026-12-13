@@ -26,10 +26,12 @@ that grows, half a decibel or more a frame, three frames in a row, is a howl. A 
 note starting grows for at most two frames, so neither is notched. The notches are peaking filters on every channel
 alike; they add no delay.
 
-**Where the code is.** The DSP is Rust in [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core)
-`inserts/src/m401f.rs` (its tests and golden file there), run by the
-[Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) as a rack module (`apps/racks`,
-`/api/racks`, id `M401F` … `M401F.10`). This repo holds its face, [`web/M401F.ts`](web/M401F.ts); the rack is assembled in
+**Where the code is.** This repo holds both halves: the DSP, Rust in [`rust/`](rust/) (crate `wbs-feedback-suppressor`,
+`cargo test` there: the feedback loop and the music tests), and the face, [`web/M401F.ts`](web/M401F.ts).
+[Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core) takes the crate by git URL and wraps it
+as an insert (`inserts/src/repo_modules.rs`, golden file `inserts/tests/golden/M401F.json`); the
+[Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs it as a rack module (`apps/racks`,
+`/api/racks`, id `M401F` … `M401F.10`), where this repo is a submodule too (`modules/`). The rack is assembled in
 [Echo.WBSps.ca](https://github.com/WardBeckSystems/Echo.WBSps.ca) and drawn by the XTM's `src/modules/insert-rack.ts`.
 
 Test procedure and link check: [TEST.md](TEST.md).
