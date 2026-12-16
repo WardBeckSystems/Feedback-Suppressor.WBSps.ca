@@ -1,7 +1,7 @@
 # Feedback-Suppressor.WBSps.ca
 
-**M401F Feedback Suppressor** (2026|59), a module of the Ward-Beck XTM: PROCESSING → ECHO, the second rack (ten of
-them; the first rack holds the AEC-1 echo cancellers and CTC-1 crosstalk cancellers). One of the M401 Noise Suppressor
+**M401F Feedback Suppressor** (2026|59), a module of the Ward-Beck XTM: PROCESSING → ECHO, the second bucket (ten of
+them; the first bucket holds the AEC-1 echo cancellers and CTC-1 crosstalk cancellers). One of the M401 Noise Suppressor
 family.
 
 A venue PA, a press room, a studio audience, a talkback loudspeaker or a presenter's wedge rings: the M401F finds each
@@ -30,8 +30,8 @@ alike; they add no delay.
 `cargo test` there: the feedback loop and the music tests), and the face, [`web/M401F.ts`](web/M401F.ts).
 [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core) takes the crate by git URL and wraps it
 as an insert (`inserts/src/repo_modules.rs`, golden file `inserts/tests/golden/M401F.json`); the
-[Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs it as a rack module (`apps/racks`,
-`/api/racks`, id `M401F` … `M401F.10`), where this repo is a submodule too (`modules/`). The rack is assembled in
+[Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs it as a bucket module (`apps/racks`,
+`/api/racks`, id `M401F` … `M401F.10`), where this repo is a submodule too (`modules/`). The bucket is assembled in
 [Echo.WBSps.ca](https://github.com/WardBeckSystems/Echo.WBSps.ca) and drawn by the XTM's `src/modules/insert-rack.ts`.
 
 Test procedure and link check: [TEST.md](TEST.md).
