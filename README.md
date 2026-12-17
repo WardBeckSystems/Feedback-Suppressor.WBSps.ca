@@ -75,7 +75,7 @@ one of the eight dynamic notches, for 30 seconds.
 | M401F | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
 | M401F | out | `wbs-rack-m401f`, named `<source>.FeedbackFree` | as the input | as the input |
 
-Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m401f/depth_db` is `GetRacksM401fDepthDb` and `SetRacksM401fDepthDb`.
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m401f/depth_db` is `GetRacksM401fDepthDb` and `SetRacksM401fDepthDb`; by OSC, the address `/racks/m401f/depth_db`.
 <!-- /made:io -->
 
 ## API
