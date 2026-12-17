@@ -3,7 +3,7 @@
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **M401F Feedback Suppressor** | FINDS EACH HOWL AND NOTCHES IT | [#echo](https://xtm.wbsps.ca/#echo) | new; from [M401](https://github.com/WardBeckSystems/MODULES.METER.M401-Noise-Suppressor) | [wbs-feedback-suppressor](https://github.com/WardBeckSystems/Feedback-Suppressor.WBSps.ca/tree/main/rust/src) |
+| **M401F Feedback Suppressor** | FINDS EACH HOWL AND NOTCHES IT | [#echo-2](https://xtm.wbsps.ca/#echo-2) | new; from [M401](https://github.com/WardBeckSystems/MODULES.METER.M401-Noise-Suppressor) | [wbs-feedback-suppressor](https://github.com/WardBeckSystems/Feedback-Suppressor.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
 **M401F Feedback Suppressor** (2026|59), a module of the Ward-Beck XTM: PROCESSING → ECHO, the second bucket (ten of
@@ -36,7 +36,7 @@ Hold the model number M401F for 0.6 s: the board opens.
 ## How to use
 
 <!-- made:use -->
-Open the XTM at [#echo](https://xtm.wbsps.ca/#echo). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
+Open the XTM at [#echo-2](https://xtm.wbsps.ca/#echo-2). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
 1. PUSH the bottom screw to open RECEIVER.
 2. PICK the loudspeaker's flow at RECEIVER.
