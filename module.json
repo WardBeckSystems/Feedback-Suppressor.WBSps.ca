@@ -7,7 +7,7 @@
       "view": "echo",
       "archive": null,
       "from": "M401",
-      "core": { "repo": "WardBeckSystems/Feedback-Suppressor.WBSps.ca", "path": "rust/src", "crate": "wbs-feedback-suppressor" },
+      "core": { "repo": "WardBeckSystems/M401F-Feedback-Suppressor.WBSps.ca", "path": "rust/src", "crate": "wbs-feedback-suppressor" },
       "engine": { "plugin": "racks", "device": "M401F.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [

@@ -1,9 +1,9 @@
-# Feedback-Suppressor.WBSps.ca
+# M401F-Feedback-Suppressor.WBSps.ca
 
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **M401F Feedback Suppressor** | FINDS EACH HOWL AND NOTCHES IT | [#echo-2](https://xtm.wbsps.ca/#echo-2) | new; from [M401](https://github.com/WardBeckSystems/MODULES.METER.M401-Noise-Suppressor) | [wbs-feedback-suppressor](https://github.com/WardBeckSystems/Feedback-Suppressor.WBSps.ca/tree/main/rust/src) |
+| **M401F Feedback Suppressor** | FINDS EACH HOWL AND NOTCHES IT | [#echo-2](https://xtm.wbsps.ca/#echo-2) | new; from [M401](https://github.com/WardBeckSystems/MODULES.METER.M401-Noise-Suppressor) | [wbs-feedback-suppressor](https://github.com/WardBeckSystems/M401F-Feedback-Suppressor.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
 **M401F Feedback Suppressor** (2026|59), a module of the Ward-Beck XTM: PROCESSING → ECHO, the second bucket (ten of
@@ -151,7 +151,7 @@ All of them, with their values now: `GET /api/params`.
 <!-- made:hooks -->
 ### DSP and engine
 
-Crate [`wbs-feedback-suppressor`](https://github.com/WardBeckSystems/Feedback-Suppressor.WBSps.ca/tree/main/rust/src). The code states no latency.
+Crate [`wbs-feedback-suppressor`](https://github.com/WardBeckSystems/M401F-Feedback-Suppressor.WBSps.ca/tree/main/rust/src). The code states no latency.
 
 | Public item | What it does |
 |---|---|
@@ -183,7 +183,7 @@ In `Cargo.toml`:
 
 ```toml
 [dependencies]
-wbs-feedback-suppressor = { git = "https://github.com/WardBeckSystems/Feedback-Suppressor.WBSps.ca" }
+wbs-feedback-suppressor = { git = "https://github.com/WardBeckSystems/M401F-Feedback-Suppressor.WBSps.ca" }
 ```
 
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
@@ -254,7 +254,7 @@ This repo holds both halves: the DSP, Rust in [`rust/`](rust/Cargo.toml) (crate 
 as an insert (`inserts/src/repo_modules.rs`, golden file `inserts/tests/golden/M401F.json`); the
 [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs it as a bucket module (`apps/racks`,
 `/api/racks`, id `M401F` … `M401F.10`), where this repo is a submodule too (`modules/`). The bucket is assembled in
-[Echo.WBSps.ca](https://github.com/WardBeckSystems/Echo.WBSps.ca) and drawn by the XTM's `src/modules/insert-rack.ts`.
+[Echo.WBSps.ca](https://github.com/WardBeckSystems/M705E-Echo.WBSps.ca) and drawn by the XTM's `src/modules/insert-rack.ts`.
 
 ## Licence
 
