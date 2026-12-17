@@ -1,0 +1,22 @@
+{
+  "modules": [
+    {
+      "model": "M401F",
+      "name": "Feedback Suppressor",
+      "does": "FINDS EACH HOWL AND NOTCHES IT",
+      "view": "echo",
+      "archive": null,
+      "from": "M401",
+      "core": { "repo": "WardBeckSystems/Feedback-Suppressor.WBSps.ca", "path": "rust/src", "crate": "wbs-feedback-suppressor" },
+      "engine": { "plugin": "racks", "device": "M401F.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the loudspeaker's flow at RECEIVER.",
+        "SET the loudspeaker to play the FeedbackFree output.",
+        "TURN the microphone up until it rings.",
+        "WATCH HOWL light. A notch stops the ring."
+      ]
+    }
+  ]
+}

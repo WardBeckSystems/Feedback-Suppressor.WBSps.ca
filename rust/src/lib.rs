@@ -123,6 +123,7 @@ struct Track {
     rises: u32,
 }
 
+/// The M401F Feedback Suppressor: one instance for each flow, with its settings, its twelve notches and its detector.
 pub struct M401F {
     insert: bool,
     setup: bool,
@@ -151,6 +152,7 @@ pub struct M401F {
 }
 
 impl M401F {
+    /// Makes a suppressor, IN lit, with the defaults: DEPTH 12 dB, WIDTH 1/20 octave, SENS 12 dB, no notch.
     pub fn new() -> M401F {
         let win = (0..N).map(|i| 0.5 - 0.5 * (std::f32::consts::TAU * i as f32 / N as f32).cos()).collect();
         M401F {
@@ -295,7 +297,7 @@ impl Default for M401F {
 
 /// The insert's face (the shape of Ward-Beck-Plugin-Core's `Dsp` trait, which wraps it: inserts/src/repo_modules.rs).
 impl M401F {
-    /// Why: `chans` planar, in place; the notches on every channel, the detector on their mix.
+    /// Processes one block in place: `chans` is one slice a channel (planar); the same notches go on every channel. Adds no delay.
     pub fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]]) {
         if sample_rate == 0 || chans.is_empty() {
             return;
@@ -328,10 +330,12 @@ impl M401F {
             }
         }
     }
+    /// Gives the settings to save, as JSON: `insert`, `setup`, `depth_db`, `width`, `sens_db` and `fixed` (the static notches).
     pub fn settings(&self) -> Value {
         let fixed: Vec<Value> = self.notches[DYNAMIC..].iter().filter(|n| n.on).map(|n| json!([n.hz.round(), n.depth])).collect();
         json!({"insert": self.insert, "setup": self.setup, "depth_db": self.depth, "width": self.width, "sens_db": self.sens, "clear": false, "fixed": fixed})
     }
+    /// Changes the settings that `c` names. `clear` forgets the dynamic notches. A wrong name or value changes nothing and is the error.
     pub fn set(&mut self, c: &Map<String, Value>) -> Result<(), String> {
         let mut s = (self.insert, self.setup, self.depth, self.width, self.sens);
         let mut clear = false;
@@ -381,6 +385,7 @@ impl M401F {
         }
         Ok(())
     }
+    /// Gives the lamps and the screen, as JSON: `howl`, `last_hz`, `count`, `notches` and `n1` … `n12`.
     pub fn meters(&self) -> Value {
         let mut v = json!({"lamp": self.insert, "setup": self.setup && self.insert, "howl": self.insert && self.since < 1.0, "last_hz": self.last_hz.round(),
                            "count": self.notches.iter().filter(|n| n.on).count(),
