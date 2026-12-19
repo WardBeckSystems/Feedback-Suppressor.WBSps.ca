@@ -12,10 +12,11 @@
       "io": { "in": "audio", "out": "audio" },
       "guide": [
         "PUSH the bottom screw.",
-        "PICK the loudspeaker's flow at RECEIVER.",
+        "PICK the microphone at RECEIVER.",
         "PUSH the screw again to close it.",
-        "PICK the .FeedbackFree flow at the loudspeaker's input.",
-        "TURN the microphone up until it rings.",
+        "PICK .FeedbackFree at an M470W HEADPHONE.",
+        "PUSH LISTEN at that M470W.",
+        "TURN its knob up until it rings.",
         "WATCH HOWL light. A notch stops the ring."
       ]
     }
